@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DarkWeb Threat Monitor Design System - Cybersecurity Theme */
+
+@layer base {
+  :root {
+    /* Dark cybersecurity theme - main colors */
+    --background: 210 15% 8%;
+    --foreground: 210 20% 95%;
+
+    --card: 210 15% 10%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 210 15% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    /* Neon cyan primary - cyber aesthetic */
+    --primary: 190 100% 50%;
+    --primary-foreground: 210 15% 8%;
+
+    /* Dark secondary tones */
+    --secondary: 210 15% 15%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 210 15% 12%;
+    --muted-foreground: 210 10% 60%;
+
+    --accent: 190 100% 50%;
+    --accent-foreground: 210 15% 8%;
+
+    /* Critical red for alerts */
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 210 20% 95%;
+
+    --border: 210 15% 20%;
+    --input: 210 15% 15%;
+    --ring: 190 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Risk level colors - cybersecurity standard */
+    --risk-critical: 0 80% 60%;
+    --risk-high: 15 100% 55%;
+    --risk-medium: 45 100% 60%;
+    --risk-low: 120 60% 50%;
+    --risk-info: 190 100% 50%;
+
+    /* Neon glows and effects */
+    --glow-primary: 190 100% 50%;
+    --glow-critical: 0 80% 60%;
+    --glow-success: 120 60% 50%;
+
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(190 100% 50% / 0.1), hsl(270 100% 50% / 0.1));
+    --gradient-threat: linear-gradient(135deg, hsl(0 80% 60% / 0.2), hsl(15 100% 55% / 0.1));
+    --gradient-safe: linear-gradient(135deg, hsl(120 60% 50% / 0.1), hsl(190 100% 50% / 0.1));
+
+    /* Shadows with neon glow */
+    --shadow-glow: 0 0 20px hsl(var(--glow-primary) / 0.3);
+    --shadow-threat: 0 0 20px hsl(var(--risk-critical) / 0.4);
+    --shadow-card: 0 4px 12px hsl(210 15% 5% / 0.5);
+
+    /* Animations */
+    --transition-cyber: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --pulse-glow: pulse-glow 2s ease-in-out infinite alternate;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-mono;
+    background: radial-gradient(circle at 20% 80%, hsl(190 100% 50% / 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, hsl(270 100% 50% / 0.05) 0%, transparent 50%),
+                hsl(var(--background));
+  }
+}
+
+@layer components {
+  /* Custom animations for cybersecurity theme */
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.2); 
+    }
+    50% { 
+      box-shadow: 0 0 40px hsl(var(--glow-primary) / 0.6); 
+    }
+  }
+
+  @keyframes threat-pulse {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--risk-critical) / 0.3); 
+    }
+    50% { 
+      box-shadow: 0 0 40px hsl(var(--risk-critical) / 0.8); 
+    }
+  }
+
+  @keyframes scan-line {
+    0% { 
+      transform: translateX(-100%); 
+      opacity: 0; 
+    }
+    50% { 
+      opacity: 1; 
+    }
+    100% { 
+      transform: translateX(100%); 
+      opacity: 0; 
+    }
+  }
+
+  /* Risk level styles */
+  .risk-critical {
+    @apply text-red-400 bg-red-500/10 border-red-500/20;
+  }
+  
+  .risk-high {
+    @apply text-orange-400 bg-orange-500/10 border-orange-500/20;
+  }
+  
+  .risk-medium {
+    @apply text-yellow-400 bg-yellow-500/10 border-yellow-500/20;
+  }
+  
+  .risk-low {
+    @apply text-green-400 bg-green-500/10 border-green-500/20;
+  }
+
+  /* Cyber glow effects */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.4);
+  }
+
+  .glow-threat {
+    animation: threat-pulse 2s ease-in-out infinite;
+  }
+
+  .scan-animation::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+    animation: scan-line 3s linear infinite;
+  }
+}
